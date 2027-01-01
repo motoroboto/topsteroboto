@@ -1,18 +1,22 @@
+<script setup lang="ts">
+const baseUrl = import.meta.env.BASE_URL
+</script>
+
 <template>
   <div id="credits">
     <p>Data credits:</p>
     <div id="credits-flex">
       <a href="https://www.last.fm/">
-        <img src="/lastfm_logo.svg" alt="Last.fm">
+        <img :src="`${baseUrl}lastfm_logo.svg`" alt="Last.fm">
       </a>
       <a href="https://openlibrary.org/">
-        <img id="ia-logo" src="/ia_logo.svg" alt="OpenLibrary">
+        <img id="ia-logo" :src="`${baseUrl}ia_logo.svg`" alt="OpenLibrary">
       </a>
       <a href="https://www.igdb.com">
-        <img id="igdb-logo" src="/igdb_logo.png" alt="IGDB">
+        <img id="igdb-logo" :src="`${baseUrl}igdb_logo.png`" alt="IGDB">
       </a>
       <a href="https://www.themoviedb.org">
-        <img id="tmdb-logo" src="/tmdb.svg" alt="The Movie DB">
+        <img id="tmdb-logo" :src="`${baseUrl}tmdb.svg`" alt="The Movie DB">
       </a>
     </div>
     <p class="disclaimer">

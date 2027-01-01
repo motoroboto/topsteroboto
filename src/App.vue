@@ -6,11 +6,15 @@ import { useStore } from './store'
 import './global.css'
 
 const store = useStore()
+const caretDownImage = `url(${import.meta.env.BASE_URL}caret-down-fill.svg)`
 </script>
 
 <template>
   <LocalStorageWatcher>
-    <div :class="`main ${store.$state.collapsed ? 'collapsed' : ''}`">
+    <div
+      :class="`main ${store.$state.collapsed ? 'collapsed' : ''}`"
+      :style="{ '--caret-down-image': caretDownImage }"
+    >
       <Sidebar />
       <ChartBuilder />
     </div>
@@ -61,7 +65,7 @@ select {
   accent-color: initial;
   appearance: none;
   background-color: var(--input-bg);
-  background-image: url(/caret-down-fill.svg);
+  background-image: var(--caret-down-image);
   background-repeat: no-repeat;
   background-position-y: center;
   background-position-x: calc(100% - 6px);

@@ -8,6 +8,7 @@ import { createNewChart, periodHeaders } from '../../../helpers/chart'
 import { initialState, useStore } from '../../../store'
 
 const store = useStore()
+const baseUrl = import.meta.env.BASE_URL
 
 const lastFmUsername: Ref<HTMLInputElement> = ref(null)
 const lastFmPeriodDropdown: Ref<HTMLSelectElement> = ref(null)
@@ -95,7 +96,7 @@ async function importLastFmChart() {
   >
     <img
       class="lastfm-logo"
-      src="/lastfm_logo.svg"
+      :src="`${baseUrl}lastfm_logo.svg`"
       alt="Last.fm"
     >
     <div class="form-item">

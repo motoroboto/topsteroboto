@@ -1,4 +1,4 @@
-# Topsters.org
+# Topsters 3
 
 A website for creating charts with books, music, and games.
 
@@ -34,6 +34,11 @@ Source** to **GitHub Actions** so Pages deploys the Vite build artifact instead
 of trying to publish the repository source with Jekyll. The anon key is exposed
 in the client bundle as expected for Supabase browser clients, so keep
 row-level security enabled.
+
+This repository is hosted at
+`https://motoroboto.github.io/topsteroboto/`. Leave the **Custom domain** field
+in **Settings → Pages** empty. If Supabase email confirmation is enabled, update
+the Site URL and allowed redirect URLs in Supabase Auth to use this project URL.
 
 ### Compiles and hot-reloads for development
 ```

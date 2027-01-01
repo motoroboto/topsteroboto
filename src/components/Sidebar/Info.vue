@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { BIconBoxArrowUpRight } from 'bootstrap-icons-vue'
+
+const baseUrl = import.meta.env.BASE_URL
 </script>
 
 <template>
   <div>
     <div>
-      <a class="changelog-link" href="/changelog.txt" target="_blank" rel="noopener noreferrer">Changelog <BIconBoxArrowUpRight /></a>
+      <a class="changelog-link" :href="`${baseUrl}changelog.txt`" target="_blank" rel="noopener noreferrer">Changelog <BIconBoxArrowUpRight /></a>
     </div>
     <div id="faq">
       <h2>Frequently Asked Questions</h2>
