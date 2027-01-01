@@ -5,6 +5,9 @@ create table if not exists public.saved_charts (
   primary key (user_id, id)
 );
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.saved_charts to authenticated;
+
 alter table public.saved_charts enable row level security;
 
 create policy "Users can read their own charts"

@@ -20,7 +20,7 @@ export function getSupabaseErrorMessage(error: unknown, fallback: string): strin
       return 'Supabase cannot find public.saved_charts. Run supabase/schema.sql in your Supabase SQL Editor.'
 
     if (code === '42501')
-      return 'Supabase denied access to saved_charts. Check its row-level security policies.'
+      return `Supabase denied access to saved_charts: ${error.message} Check the authenticated table grants and row-level security policies.`
 
     return error.message
   }

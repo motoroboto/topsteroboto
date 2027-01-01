@@ -1,17 +1,38 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
 import ChartBuilder from './components/ChartBuilder/index.vue'
 import LocalStorageWatcher from './components/LocalStorageWatcher.vue'
+import MobilePage from './components/MobilePage.vue'
 import Sidebar from './components/Sidebar/index.vue'
 import { useStore } from './store'
 import './global.css'
 
 const store = useStore()
 const caretDownImage = `url(${import.meta.env.BASE_URL}caret-down-fill.svg)`
+const mobileBreakpoint = window.matchMedia('(max-width: 1000px)')
+const isMobile = ref(mobileBreakpoint.matches)
+
+function updateMobileLayout(event: MediaQueryListEvent) {
+  isMobile.value = event.matches
+}
+
+onMounted(() => {
+  mobileBreakpoint.addEventListener('change', updateMobileLayout)
+})
+
+onUnmounted(() => {
+  mobileBreakpoint.removeEventListener('change', updateMobileLayout)
+})
 </script>
 
 <template>
   <LocalStorageWatcher>
+    <MobilePage
+      v-if="isMobile"
+      :style="{ '--caret-down-image': caretDownImage }"
+    />
     <div
+      v-else
       :class="`main ${store.$state.collapsed ? 'collapsed' : ''}`"
       :style="{ '--caret-down-image': caretDownImage }"
     >

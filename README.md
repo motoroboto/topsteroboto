@@ -26,6 +26,15 @@ row-level-secured `saved_charts` table. Restart the dev server after changing
 the environment file, and enable email/password sign-in in Supabase Auth. Do
 not put a Supabase service-role key in the frontend.
 
+If you already created the table before the authenticated-role grants were
+added, run these statements in the Supabase SQL Editor:
+
+```sql
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.saved_charts to authenticated;
+```
+These grants do not bypass the table's row-level security policies.
+
 For GitHub Pages deployments, `.env.local` is not uploaded to GitHub. Add
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions secrets
 under **Settings → Secrets and variables → Actions**; the deploy workflow uses
