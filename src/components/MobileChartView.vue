@@ -3,6 +3,7 @@ import type { CSSProperties } from 'vue'
 import { computed } from 'vue'
 import { useStore } from '../store'
 import { BackgroundTypes } from '../types'
+import Switcher from './ChartBuilder/Switcher.vue'
 
 const store = useStore()
 
@@ -32,6 +33,10 @@ const chartStyle = computed<CSSProperties>(() => {
 
 <template>
   <main class="mobile-chart-view" :style="chartStyle">
+    <div class="mobile-chart-toolbar">
+      <label for="chart-switcher">Saved chart</label>
+      <Switcher />
+    </div>
     <h1 v-if="store.chart.title" class="mobile-chart-title">
       {{ store.chart.title }}
     </h1>
@@ -73,6 +78,22 @@ const chartStyle = computed<CSSProperties>(() => {
   overflow-y: auto;
   padding: 8px;
   background-color: #000000;
+}
+
+.mobile-chart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.8);
+}
+
+.mobile-chart-toolbar label {
+  color: #ffffff;
+  font-size: 0.9rem;
 }
 
 .mobile-chart-title {

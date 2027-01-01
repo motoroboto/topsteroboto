@@ -86,4 +86,8 @@ watch(mode, (newMode) => {
   height: calc(100dvh - 44px);
   max-height: calc(100dvh - 44px);
 }
+
+.mobile-main :deep(#top-bar) {
+  top: 44px;
+}
 </style>
