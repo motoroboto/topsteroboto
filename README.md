@@ -29,8 +29,11 @@ not put a Supabase service-role key in the frontend.
 For GitHub Pages deployments, `.env.local` is not uploaded to GitHub. Add
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions secrets
 under **Settings → Secrets and variables → Actions**; the deploy workflow uses
-those values during its build. The anon key is exposed in the client bundle as
-expected for Supabase browser clients, so keep row-level security enabled.
+those values during its build. Set **Settings → Pages → Build and deployment →
+Source** to **GitHub Actions** so Pages deploys the Vite build artifact instead
+of trying to publish the repository source with Jekyll. The anon key is exposed
+in the client bundle as expected for Supabase browser clients, so keep
+row-level security enabled.
 
 ### Compiles and hot-reloads for development
 ```
