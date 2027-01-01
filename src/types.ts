@@ -149,4 +149,5 @@ export enum Tabs {
   Options = 'Options',
   ImportsExports = 'Import / Export',
   Info = 'Info',
+  Account = 'Sign In',
 }

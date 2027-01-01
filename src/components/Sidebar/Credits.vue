@@ -16,7 +16,7 @@
       </a>
     </div>
     <p class="disclaimer">
-      Topsters 3 is not affiliated with or endorsed by any of the above services.
+      topsteroboto is not affiliated with or endorsed by any of the above services. It's based on topster 3
     </p>
   </div>
 </template>

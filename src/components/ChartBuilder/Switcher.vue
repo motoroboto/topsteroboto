@@ -15,8 +15,17 @@ watch(() => store.chart, () => {
   updateChartList()
 })
 
+function getChartLabel(uuid: string) {
+  const chart = charts.value[uuid]
+
+  return chart?.data?.title || `Untitled (${new Date(chart?.timestamp).toUTCString()})`
+}
+
 function sortUuids(uuidArr: string[]) {
-  return uuidArr.toSorted((a, b) => charts.value[b].timestamp - charts.value[a].timestamp)
+  return uuidArr.toSorted((a, b) => getChartLabel(a).localeCompare(getChartLabel(b), undefined, {
+    numeric: true,
+    sensitivity: 'base',
+  }))
 }
 
 function updateChartList() {
@@ -49,7 +58,7 @@ function changeChart(event: Event) {
         :value="uuid"
         :selected="uuid === activeChartUuid"
       >
-        {{ charts[uuid]?.data?.title ? charts[uuid]?.data.title : `Untitled (${new Date(charts[uuid]?.timestamp).toUTCString()})` }}
+        {{ getChartLabel(uuid) }}
       </option>
     </select>
   </div>

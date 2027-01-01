@@ -36,7 +36,8 @@ export function getUuids() {
 }
 
 export function setStoredCharts(charts: StoredCharts): void {
-  return localStorage.setItem('charts', JSON.stringify(charts))
+  localStorage.setItem('charts', JSON.stringify(charts))
+  window.dispatchEvent(new Event('stored-charts-change'))
 }
 
 export function getStoredCharts(): StoredCharts {

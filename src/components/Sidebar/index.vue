@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { useStore } from '../../store'
 import { Tabs as TabsEnum } from '../../types'
 import PageTitle from '../PageTitle.vue'
+import Account from './Account.vue'
 import Credits from './Credits.vue'
 import Imports from './Imports/index.vue'
 import Info from './Info.vue'
@@ -16,6 +17,7 @@ const tabs: TabsEnum[] = [
   TabsEnum.Options,
   TabsEnum.ImportsExports,
   TabsEnum.Info,
+  TabsEnum.Account,
 ]
 
 const store = useStore()
@@ -54,6 +56,7 @@ function setCurrentTab(tab: TabsEnum) {
           <Options :class="currentTab === TabsEnum.Options ? '' : 'hidden-tab'" />
           <Imports :class="currentTab === TabsEnum.ImportsExports ? '' : 'hidden-tab'" />
           <Info :class="currentTab === TabsEnum.Info ? '' : 'hidden-tab'" />
+          <Account :class="currentTab === TabsEnum.Account ? '' : 'hidden-tab'" />
           <div
             v-if="currentTab === TabsEnum.AddItems || currentTab === TabsEnum.Info"
             class="sidebar-block mobile-credits-block"

@@ -17,6 +17,15 @@ Keep in mind that this project started as a personal portfolio project when I ha
 npm install
 ```
 
+### Configure Supabase accounts
+
+Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` from your Supabase project. In the Supabase SQL Editor,
+run [`supabase/schema.sql`](./supabase/schema.sql) to create the private,
+row-level-secured `saved_charts` table. Restart the dev server after changing
+the environment file, and enable email/password sign-in in Supabase Auth. Do
+not put a Supabase service-role key in the frontend.
+
 ### Compiles and hot-reloads for development
 ```
 npm run dev
