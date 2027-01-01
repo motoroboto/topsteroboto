@@ -26,6 +26,12 @@ row-level-secured `saved_charts` table. Restart the dev server after changing
 the environment file, and enable email/password sign-in in Supabase Auth. Do
 not put a Supabase service-role key in the frontend.
 
+For GitHub Pages deployments, `.env.local` is not uploaded to GitHub. Add
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions secrets
+under **Settings → Secrets and variables → Actions**; the deploy workflow uses
+those values during its build. The anon key is exposed in the client bundle as
+expected for Supabase browser clients, so keep row-level security enabled.
+
 ### Compiles and hot-reloads for development
 ```
 npm run dev
