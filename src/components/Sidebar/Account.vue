@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useAccountStore } from '../../account'
+import { getSupabaseErrorMessage } from '../../api/supabase'
 import { getStoredCharts } from '../../helpers/localStorage'
 
 const account = useAccountStore()
@@ -11,7 +12,7 @@ const busy = ref(false)
 const message = ref('')
 
 function errorText(error: unknown) {
-  return error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+  return getSupabaseErrorMessage(error, 'Something went wrong. Please try again.')
 }
 
 async function submit() {

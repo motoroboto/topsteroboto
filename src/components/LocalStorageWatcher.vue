@@ -2,6 +2,7 @@
 import type { StoredCharts } from '../types'
 import { onMounted, watch } from 'vue'
 import { useAccountStore } from '../account'
+import { getSupabaseErrorMessage } from '../api/supabase'
 import { initializeFirstRun } from '../helpers/chart'
 import {
   appendChart,
@@ -81,7 +82,7 @@ async function loadAccountCharts(userId: string) {
       account.chartsInitialized = true
   }
   catch (error) {
-    account.syncError = error instanceof Error ? error.message : 'Could not load or save your charts.'
+    account.syncError = getSupabaseErrorMessage(error, 'Could not load or save your charts.')
   }
 }
 
@@ -116,7 +117,7 @@ function scheduleCloudSave() {
           return account.saveCharts(getStoredCharts())
       })
       .catch((error: unknown) => {
-        account.syncError = error instanceof Error ? error.message : 'Could not save your charts to your account.'
+        account.syncError = getSupabaseErrorMessage(error, 'Could not save your charts to your account.')
       })
   }, 400)
 }

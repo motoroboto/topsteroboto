@@ -2,7 +2,7 @@ import type { User } from '@supabase/supabase-js'
 import type { StoredChart, StoredCharts } from './types'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { isSupabaseConfigured, supabase } from './api/supabase'
+import { getSupabaseErrorMessage, isSupabaseConfigured, supabase } from './api/supabase'
 
 export const useAccountStore = defineStore('account', () => {
   const user = ref<User | null>(null)
@@ -34,7 +34,7 @@ export const useAccountStore = defineStore('account', () => {
       })
     }
     catch (error) {
-      syncError.value = error instanceof Error ? error.message : 'Could not check the sign-in status.'
+      syncError.value = getSupabaseErrorMessage(error, 'Could not check the sign-in status.')
       throw error
     }
     finally {
